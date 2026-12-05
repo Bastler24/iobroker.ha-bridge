@@ -1,0 +1,103 @@
+{
+  "common": {
+    "name": "ha-bridge",
+    "version": "0.1.0",
+    "news": {
+      "0.1.0": {
+        "en": "initial release",
+        "de": "Erstveröffentlichung"
+      }
+    },
+    "titleLang": {
+      "en": "Home Assistant Bridge",
+      "de": "Home Assistant Bridge"
+    },
+    "desc": {
+      "en": "Publishes ioBroker datapoints to Home Assistant via MQTT Discovery",
+      "de": "Überträgt ioBroker-Datenpunkte per MQTT Discovery an Home Assistant"
+    },
+    "authors": [
+      "ioBroker user <noreply@example.com>"
+    ],
+    "keywords": [
+      "home assistant",
+      "mqtt",
+      "discovery"
+    ],
+    "license": "MIT",
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "ha-bridge.svg",
+    "enabled": true,
+    "extIcon": "",
+    "readme": "",
+    "loglevel": "info",
+    "mode": "daemon",
+    "type": "iot-systems",
+    "compact": false,
+    "connectionType": "local",
+    "dataSource": "push",
+    "adminUI": {
+      "config": "json",
+      "custom": "json"
+    },
+    "supportCustoms": true,
+    "materializeTab": false,
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.0"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=6.0.0"
+      }
+    ]
+  },
+  "native": {
+    "host": "127.0.0.1",
+    "port": 1883,
+    "user": "",
+    "password": "",
+    "ssl": false,
+    "rejectUnauthorized": true,
+    "topicPrefix": "iobroker_bridge",
+    "discoveryPrefix": "homeassistant",
+    "deviceName": "ioBroker",
+    "retain": true,
+    "qos": "0"
+  },
+  "protectedNative": [
+    "password"
+  ],
+  "encryptedNative": [
+    "password"
+  ],
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": "Connected to MQTT broker",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ]
+}

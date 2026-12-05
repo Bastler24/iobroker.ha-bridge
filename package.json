@@ -1,0 +1,27 @@
+{
+  "name": "iobroker.ha-bridge",
+  "version": "0.1.0",
+  "description": "Publishes ioBroker datapoints to Home Assistant via MQTT Discovery. Datapoints are enabled with the gear icon in the Objects tab.",
+  "author": "ioBroker user",
+  "license": "MIT",
+  "keywords": [
+    "ioBroker",
+    "home assistant",
+    "mqtt",
+    "discovery"
+  ],
+  "main": "main.js",
+  "files": [
+    "admin/",
+    "io-package.json",
+    "main.js",
+    "README.md"
+  ],
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.2.3",
+    "mqtt": "^5.10.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

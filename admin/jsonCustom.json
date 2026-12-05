@@ -1,0 +1,63 @@
+{
+  "type": "panel",
+  "items": {
+    "enabled": {
+      "type": "checkbox",
+      "label": { "en": "Send to Home Assistant", "de": "An Home Assistant senden" },
+      "default": false,
+      "sm": 12, "md": 6
+    },
+    "type": {
+      "type": "select",
+      "label": { "en": "Entity type", "de": "Entitätstyp" },
+      "options": [
+        { "label": { "en": "Sensor (number / text)", "de": "Sensor (Zahl / Text)" }, "value": "sensor" },
+        { "label": { "en": "Binary sensor (on / off)", "de": "Binärsensor (an / aus)" }, "value": "binary_sensor" },
+        { "label": { "en": "Switch (writes back to ioBroker)", "de": "Schalter (schreibt zurück nach ioBroker)" }, "value": "switch" }
+      ],
+      "default": "sensor",
+      "hidden": "!data.enabled",
+      "newLine": true,
+      "sm": 12, "md": 6
+    },
+    "name": {
+      "type": "text",
+      "label": { "en": "Name in Home Assistant", "de": "Name in Home Assistant" },
+      "help": { "en": "Empty = name of the datapoint", "de": "Leer = Name des Datenpunkts" },
+      "hidden": "!data.enabled",
+      "sm": 12, "md": 6
+    },
+    "unit": {
+      "type": "text",
+      "label": { "en": "Unit", "de": "Einheit" },
+      "help": { "en": "Empty = unit of the datapoint, e.g. °C, %, W, kWh", "de": "Leer = Einheit des Datenpunkts, z. B. °C, %, W, kWh" },
+      "hidden": "!data.enabled || data.type !== 'sensor'",
+      "newLine": true,
+      "sm": 12, "md": 4
+    },
+    "deviceClass": {
+      "type": "text",
+      "label": { "en": "Device class (optional)", "de": "Geräteklasse (optional)" },
+      "help": {
+        "en": "Sensor: temperature, humidity, power, energy, ... Binary sensor / switch: door, motion, window, outlet, ... Invalid values are rejected by Home Assistant.",
+        "de": "Sensor: temperature, humidity, power, energy, ... Binärsensor / Schalter: door, motion, window, outlet, ... Ungültige Werte lehnt Home Assistant ab."
+      },
+      "hidden": "!data.enabled",
+      "sm": 12, "md": 4
+    },
+    "stateClass": {
+      "type": "select",
+      "label": { "en": "State class (optional)", "de": "State-Class (optional)" },
+      "help": { "en": "For long-term statistics, numbers only", "de": "Für Langzeitstatistiken, nur bei Zahlen" },
+      "options": [
+        { "label": "-", "value": "" },
+        { "label": "measurement", "value": "measurement" },
+        { "label": "total", "value": "total" },
+        { "label": "total_increasing", "value": "total_increasing" }
+      ],
+      "default": "",
+      "hidden": "!data.enabled || data.type !== 'sensor'",
+      "sm": 12, "md": 4
+    }
+  }
+}
