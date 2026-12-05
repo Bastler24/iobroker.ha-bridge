@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "ha-bridge",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "news": {
+      "0.1.1": {
+        "en": "fix connection status (info.connection) and log message",
+        "de": "Verbindungsstatus (info.connection) und Log-Meldung korrigiert"
+      },
       "0.1.0": {
         "en": "initial release",
         "de": "Erstveröffentlichung"

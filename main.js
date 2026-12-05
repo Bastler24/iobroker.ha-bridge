@@ -18,8 +18,8 @@ class HaBridge extends utils.Adapter {
         super({ ...options, name: 'ha-bridge' });
 
         this.client = null;
-        this.connected = false;
-        this.stopping = false;
+        this.mqttConnected = false;
+        this.isStopping = false;
         /** @type {Map<string, object>} ioBroker id -> entity */
         this.entities = new Map();
         /** @type {Map<string, string>} command topic -> ioBroker id */
@@ -57,10 +57,10 @@ class HaBridge extends utils.Adapter {
     }
 
     onUnload(callback) {
-        this.stopping = true;
+        this.isStopping = true;
         try {
             if (this.client) {
-                if (this.connected) {
+                if (this.mqttConnected) {
                     this.client.publish(this.availTopic, 'offline', { retain: true, qos: 1 });
                 }
                 const timer = setTimeout(() => callback(), 2000);
@@ -112,16 +112,16 @@ class HaBridge extends utils.Adapter {
     }
 
     setConnected(value) {
-        if (this.connected === value) {
+        if (this.mqttConnected === value) {
             return;
         }
-        this.connected = value;
-        if (!this.stopping) {
+        this.mqttConnected = value;
+        if (!this.isStopping) {
             this.setState('info.connection', value, true);
         }
         if (value) {
             this.log.info(`Connected to MQTT broker ${this.config.host}:${this.config.port}`);
-        } else if (!this.stopping) {
+        } else if (!this.isStopping) {
             this.log.info('Disconnected from MQTT broker');
         }
     }
@@ -145,7 +145,7 @@ class HaBridge extends utils.Adapter {
     }
 
     publish(topic, payload, retain, qos) {
-        if (!this.client || !this.connected) {
+        if (!this.client || !this.mqttConnected) {
             return;
         }
         this.client.publish(topic, payload, { retain, qos: qos === undefined ? this.qos : qos }, (err) => {
@@ -242,7 +242,7 @@ class HaBridge extends utils.Adapter {
             }
             if (old.commandTopic && old.commandTopic !== entity.commandTopic) {
                 this.commandTopics.delete(old.commandTopic);
-                if (this.connected) {
+                if (this.mqttConnected) {
                     this.client.unsubscribe(old.commandTopic);
                 }
             }
@@ -253,7 +253,7 @@ class HaBridge extends utils.Adapter {
         this.entities.set(id, entity);
         if (entity.commandTopic) {
             this.commandTopics.set(entity.commandTopic, id);
-            if (this.connected) {
+            if (this.mqttConnected) {
                 this.client.subscribe(entity.commandTopic, { qos: 1 });
             }
             if (obj.common.write === false) {
@@ -273,7 +273,7 @@ class HaBridge extends utils.Adapter {
         await this.unsubscribeForeignStatesAsync(id);
         if (entity.commandTopic) {
             this.commandTopics.delete(entity.commandTopic);
-            if (this.connected) {
+            if (this.mqttConnected) {
                 this.client.unsubscribe(entity.commandTopic);
             }
         }
@@ -355,7 +355,7 @@ class HaBridge extends utils.Adapter {
     }
 
     async publishEntity(entity) {
-        if (!this.connected) {
+        if (!this.mqttConnected) {
             return;
         }
         this.publish(entity.discoveryTopic, JSON.stringify(this.discoveryPayload(entity)), true, 1);
